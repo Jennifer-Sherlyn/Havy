@@ -1,0 +1,309 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div id="heart-container"></div>
+
+    <!-- 
+    🎨 HOW TO CHANGE IMAGES:
+    1. Upload your photo to Imgur.com or ImgBB.com
+    2. Copy the direct link to the image (must end in .jpg, .png, .gif)
+    3. Replace the URL in src="..." with your link
+    Example: <img src="https://i.imgur.com/YOUR_IMAGE.jpg" class="img-gif">
+    -->
+
+    <div id="s1" class="screen">
+        <div class="card">
+            <!-- 👇 CHANGE THIS URL TO YOUR IMAGE -->
+            <img src="https://i.pinimg.com/originals/c5/0a/c9/c50ac977b8a89140fc3f7bcb1a05e146.gif" class="img-gif">
+            <h1>Hey Cutiepie ❤️</h1>
+            <p>I made something special for you. Want to see it?</p>
+            <button onclick="next('s2')">Yes, let's go!</button>
+        </div>
+    </div>
+
+    <div id="s2" class="screen hidden">
+        <div class="card">
+            <img src="https://i.pinimg.com/originals/b6/bb/d3/b6bbd3232e93489e0766e9da692b0aa8.gif" class="img-gif">
+            <h2>📜 The Contract</h2>
+            <p>Do you accept to be my Valentine and give me infinite cuddles in 2026?</p>
+            <label><input type="checkbox" id="c1" onclick="checkContract()"> Yes, I accept with all my heart.</label>
+            <button id="b2" disabled onclick="next('s3')">Sign Contract</button>
+        </div>
+    </div>
+
+    <div id="s3" class="screen hidden">
+        <div class="card">
+            <img src="https://i.pinimg.com/originals/65/a1/0e/65a10e15b793c9953d1a3774bdf6edcc.gif" class="img-gif">
+            <h2>🧠 Trivia</h2>
+            <p>Who's my favorite person?</p>
+            <input type="text" id="ans" placeholder="Your answer...">
+            <button onclick="checkTrivia()">Verify</button>
+        </div>
+    </div>
+
+    <div id="s4" class="screen hidden">
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/63/17/8f/63178fd6409ad284f331c807c8366647.jpg" class="img-gif">
+            <h2>🔒 DNA Scanner</h2>
+            <p>Hold to confirm your identity</p>
+            <div id="touch-area" onmousedown="startScan()" onmouseup="stopScan()" ontouchstart="startScan()" ontouchend="stopScan()">❤️</div>
+            <div id="scan-bar"><div id="scan-fill"></div></div>
+            <p id="scan-status">Waiting for fingerprint...</p>
+        </div>
+    </div>
+
+    <div id="s5" class="screen hidden">
+        <div class="card">
+            <img src="https://i.pinimg.com/originals/cb/b6/83/cbb683633d5e41a3ca9b9ac91f8fed62.gif" class="img-gif">
+            <h2>We've been together for:</h2>
+            <div class="timer-display">
+                <div><b id="d">0</b><br>Days</div>
+                <div><b id="h">0</b><br>Hours</div>
+                <div><b id="m">0</b><br>Min</div>
+            </div>
+            <button onclick="next('s6')">So sweet!</button>
+        </div>
+    </div>
+
+    <div id="s6" class="screen hidden">5
+        <div class="card">
+            <img src="https://i.pinimg.com/originals/3f/4e/d3/3f4ed3cb1539cb42dc93b78020a3ef55.gif" class="img-gif">
+            <h2>📦 Time Capsule</h2>
+            <div id="capsule-content" class="hidden">"You're the best thing that ever happened to me."</div>
+            <button id="open-btn" onclick="openCapsule()">Open Message</button>
+        </div>
+    </div>
+
+    <div id="s-promises" class="screen hidden">
+        <div class="card">
+            <h2>✨ Our Promises</h2>
+            <div class="checklist">
+                <label><input type="checkbox"> Travel to a new place.</label><br>
+                <label><input type="checkbox"> Never go to bed angry.</label><br>
+                <label><input type="checkbox"> Support each other in everything.</label>
+            </div>
+            <button onclick="next('s-reasons')">Save Promises</button>
+        </div>
+    </div>
+
+    <div id="s-reasons" class="screen hidden">
+        <div class="card">
+            <h2>💖 What I Love About You</h2>
+            <p id="reason-text">"Your smile that lights up my whole world."</p>
+            <button id="next-reason-btn" onclick="nextReason()">See Another Reason</button>
+            <button id="done-reasons" class="hidden" onclick="next('s-love-letter')">Continue</button>
+        </div>
+    </div>
+
+    <!-- 💌 LOVE LETTER -->
+    <div id="s-love-letter" class="screen hidden">
+        <div class="card love-letter-card">
+            <div class="envelope" id="envelope" onclick="openEnvelope()">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                    <p style="font-size: 30px; margin: 0;">💌</p>
+                    <p style="margin: 5px 0; font-size: 14px;">Tap to open</p>
+                </div>
+            </div>
+            
+            <div id="letter-content" class="letter-content hidden">
+                <h2 style="color: var(--pink); margin-bottom: 20px;">To you, my love ❤️</h2>
+                <div id="letter-text" class="letter-text"></div>
+                <p class="signature">With all my love,<br><span style="font-family: 'Brush Script MT', cursive; font-size: 24px;">Your [Your Name] 💕</span></p>
+                <button onclick="next('s-surprise-envelopes')" class="continue-btn hidden" id="letter-continue">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 💌 SURPRISE MESSAGES -->
+    <div id="s-surprise-envelopes" class="screen hidden">
+        <div class="card">
+            <h2>💌 Surprise Messages</h2>
+            <p>Choose an envelope to discover a special message</p>
+            <div class="envelopes-grid">
+                <div class="mini-envelope" onclick="openSurpriseEnvelope(0)">
+                    <div class="mini-envelope-flap"></div>
+                    <p>💌</p>
+                </div>
+                <div class="mini-envelope" onclick="openSurpriseEnvelope(1)">
+                    <div class="mini-envelope-flap"></div>
+                    <p>💌</p>
+                </div>
+                <div class="mini-envelope" onclick="openSurpriseEnvelope(2)">
+                    <div class="mini-envelope-flap"></div>
+                    <p>💌</p>
+                </div>
+                <div class="mini-envelope" onclick="openSurpriseEnvelope(3)">
+                    <div class="mini-envelope-flap"></div>
+                    <p>💌</p>
+                </div>
+            </div>
+            <div id="surprise-message" class="surprise-message hidden">
+                <p id="surprise-text"></p>
+                <button onclick="closeSurpriseMessage()">Close</button>
+            </div>
+            <button onclick="next('s-coupons')" class="mt-20">Continue</button>
+        </div>
+    </div>
+
+    <!-- 🎟️ LOVE COUPONS -->
+    <div id="s-coupons" class="screen hidden">
+        <div class="card">
+            <h2>🎟️ Love Coupons</h2>
+            <p>You can redeem these coupons whenever you want! 💝</p>
+            <div class="coupons-container">
+                <div class="coupon" onclick="toggleCoupon(this)">
+                    <div class="coupon-icon">❤️</div>
+                    <div class="coupon-text">
+                        <h3>Unlimited Love</h3>
+                        <p>Love Forever</p>
+                    </div>
+                    <div class="coupon-status">Available</div>
+                </div>
+                
+                <div class="coupon" onclick="toggleCoupon(this)">
+                    <div class="coupon-icon">💋</div>
+                    <div class="coupon-text">
+                        <h3>Unlimited Kisses</h3>
+                        <p>All the kisses you want</p>
+                    </div>
+                    <div class="coupon-status">Available</div>
+                </div>
+                
+                <div class="coupon" onclick="toggleCoupon(this)">
+                    <div class="coupon-icon">🎬</div>
+                    <div class="coupon-text">
+                        <h3>Movie Night</h3>
+                        <p>You choose everything</p>
+                    </div>
+                    <div class="coupon-status">Available</div>
+                </div>
+                
+                <div class="coupon" onclick="toggleCoupon(this)">
+                    <div class="coupon-icon">🎁</div>
+                    <div class="coupon-text">
+                        <h3>Special Surprise</h3>
+                        <p>An unexpected gift</p>
+                    </div>
+                    <div class="coupon-status">Available</div>
+                </div>
+                
+                <div class="coupon" onclick="toggleCoupon(this)">
+                    <div class="coupon-icon">♾️</div>
+                    <div class="coupon-text">
+                        <h3>Always Together</h3>
+                        <p>Forever</p>
+                    </div>
+                    <div class="coupon-status">Available</div>
+                </div>
+                
+                <div class="coupon" onclick="toggleCoupon(this)">
+                    <div class="coupon-icon">🤗</div>
+                    <div class="coupon-text">
+                        <h3>Unlimited Hugs</h3>
+                        <p>All day long</p>
+                    </div>
+                    <div class="coupon-status">Available</div>
+                </div>
+            </div>
+            <button onclick="next('s-game')">Continue</button>
+        </div>
+    </div>
+
+    <!-- 🎮 MINI GAME: CATCH HEARTS -->
+    <div id="s-game" class="screen hidden">
+        <div class="card">
+            <h2>🎮 Catch the Hearts!</h2>
+            <p>Tap the hearts to earn points</p>
+            <div id="game-score">Points: <span id="score">0</span></div>
+            <div id="game-container">
+                <div id="game-area"></div>
+            </div>
+            <button id="start-game-btn" onclick="startGame()">Start Game</button>
+            <button id="next-game-btn" class="hidden" onclick="next('s-goals')">Continue</button>
+        </div>
+    </div>
+
+    <!-- 🌟 DREAMS AND GOALS -->
+    <div id="s-goals" class="screen hidden">
+        <div class="card">
+            <h2>🌟 Our Dreams and Goals</h2>
+            <p>Things we want to achieve together this year</p>
+            <div class="goals-container">
+                <label class="goal-item">
+                    <input type="checkbox">
+                    <span>🌍 Travel to a new place</span>
+                </label>
+                <label class="goal-item">
+                    <input type="checkbox">
+                    <span>📚 Learn more about us</span>
+                </label>
+                <label class="goal-item">
+                    <input type="checkbox">
+                    <span>🏠 To be hppy together</span>
+                </label>
+                <label class="goal-item">
+                    <input type="checkbox">
+                    <span>🎉 Celebrate more small moments</span>
+                </label>
+                <label class="goal-item">
+                    <input type="checkbox">
+                    <span>💪 Exercise together</span>
+                </label>
+                <label class="goal-item">
+                    <input type="checkbox">
+                    <span>🍳 Cooking together</span>
+                </label>
+                <label class="goal-item">
+                    <input type="checkbox">
+                    <span>📸 Take more photos together</span>
+                </label>
+                <label class="goal-item">
+                    <input type="checkbox">
+                    <span>💑 A romantic date each month</span>
+                </label>
+            </div>
+            <button onclick="next('s-error')">Save Goals</button>
+        </div>
+    </div>
+
+    <div id="s-error" class="screen hidden">
+        <div class="card">
+            <h2>⌛ Processing Love...</h2>
+            <div id="error-bar"><div id="error-fill"></div></div>
+            <p id="error-msg">Analyzing sweetness...</p>
+            <div id="fix-error" class="hidden">
+                <p style="color:red; font-weight:bold;">⚠️ Error: Excess beauty detected!</p>
+                <button onclick="fixAndContinue()">Remove doubts and continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="s7" class="screen hidden">
+        <img src="https://i.pinimg.com/originals/96/91/0a/96910a7cedeff19c958ac2a78286bd6f.gif" class="img-gif">
+        <h1>Will you be my Valentine? 🥺</h1>
+        <div class="final-btns">
+            <button onclick="celebrate()" class="btn-yes">YES!</button>
+            <button id="no" onmouseover="moveNo()">NO</button>
+        </div>
+    </div>
+
+    <div id="s8" class="screen hidden">
+        <div class="card">
+            <!-- 👇 CHANGE THIS URL TO YOUR FINAL IMAGE -->
+            <img src="https://i.pinimg.com/originals/c5/c6/73/c5c673dc3cb4ebd03675713b984a25cd.gif" class="img-gif-small">
+            <h2 id="final-msg"></h2>
+            <p>Happy Valentine's Day! ❤️</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

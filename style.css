@@ -1,0 +1,418 @@
+ :root {
+    --pink: #ff4081;
+    --soft-pink: #fce4ec;
+}
+
+body {
+    background-color: var(--soft-pink);
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    text-align: center;
+}
+
+.screen { width: 90%; max-width: 400px; animation: fadeIn 0.5s ease; }
+.hidden { display: none !important; }
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 30px;
+    box-shadow: 0 10px 30px rgba(255, 64, 129, 0.2);
+}
+
+.img-gif { width: 160px; margin-bottom: 15px; border-radius: 15px; }
+.img-gif-small { width: 100px; }
+
+button {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 64, 129, 0.3);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-yes { background: #4caf50 !important; font-size: 20px; padding: 15px 40px; }
+#no { position: relative; background: #999; }
+
+.timer-display {
+    display: flex;
+    justify-content: space-around;
+    background: var(--soft-pink);
+    padding: 15px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+#scan-bar, #error-bar {
+    width: 100%; height: 12px; background: #eee; border-radius: 6px; overflow: hidden; margin-top: 15px;
+}
+
+#scan-fill, #error-fill { width: 0%; height: 100%; background: var(--pink); }
+
+.floating-heart {
+    position: absolute; color: var(--pink); animation: float 5s linear infinite; opacity: 0; z-index: -1;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+/* 💌 ESTILOS DE LA CARTA DE AMOR */
+.love-letter-card {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.envelope {
+    position: relative;
+    width: 200px;
+    height: 150px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.envelope-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(135deg, #ffb3c1 0%, #ff8fa3 100%);
+    border-radius: 0 0 10px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-top: 80px solid #ff4081;
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+    z-index: 2;
+}
+
+.envelope.opening .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.letter-content {
+    text-align: left;
+    animation: slideUp 0.6s ease;
+    max-height: 450px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.letter-text {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.8;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 30px;
+    font-style: italic;
+    color: var(--pink);
+}
+
+.continue-btn {
+    display: block;
+    margin: 20px auto 0;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.letter-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.letter-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.letter-content::-webkit-scrollbar-thumb {
+    background: var(--pink);
+    border-radius: 10px;
+}
+
+/* 💌 SOBRES SORPRESA */
+.envelopes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.mini-envelope {
+    position: relative;
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(135deg, #ffcdd2 0%, #f48fb1 100%);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.mini-envelope:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 64, 129, 0.4);
+}
+
+.mini-envelope p {
+    font-size: 40px;
+    margin: 0;
+}
+
+.mini-envelope.opened {
+    background: linear-gradient(135deg, #c8e6c9 0%, #81c784 100%);
+    cursor: default;
+}
+
+.mini-envelope.opened p {
+    content: "✓";
+}
+
+.surprise-message {
+    background: var(--soft-pink);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    animation: slideUp 0.4s ease;
+}
+
+.surprise-message p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+/* 🎟️ CUPONES DE AMOR */
+.coupons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.coupon {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #fff9c4 0%, #ffe082 100%);
+    padding: 15px;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px dashed var(--pink);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.coupon:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(255, 64, 129, 0.3);
+}
+
+.coupon.used {
+    background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 100%);
+    border-color: #999;
+}
+
+.coupon-icon {
+    font-size: 40px;
+    margin-right: 15px;
+}
+
+.coupon-text {
+    flex: 1;
+    text-align: left;
+}
+
+.coupon-text h3 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    color: #333;
+}
+
+.coupon-text p {
+    margin: 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.coupon-status {
+    background: #4caf50;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.coupon.used .coupon-status {
+    background: #999;
+}
+
+/* 🎮 MINI JUEGO */
+#game-container {
+    position: relative;
+    margin: 20px 0;
+}
+
+#game-area {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(to bottom, #e3f2fd, #bbdefb);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid var(--pink);
+}
+
+#game-score {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--pink);
+    margin: 15px 0;
+}
+
+.game-heart {
+    position: absolute;
+    font-size: 35px;
+    cursor: pointer;
+    animation: fall linear forwards;
+    user-select: none;
+    transition: transform 0.1s;
+}
+
+.game-heart:hover {
+    transform: scale(1.3);
+}
+
+@keyframes fall {
+    from {
+        top: -50px;
+        transform: rotate(0deg);
+    }
+    to {
+        top: 100%;
+        transform: rotate(360deg);
+    }
+}
+
+/* 🌟 DESEOS Y METAS */
+.goals-container {
+    text-align: left;
+    margin: 20px 0;
+}
+
+.goal-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    margin: 10px 0;
+    background: var(--soft-pink);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.goal-item:hover {
+    background: #ffc1e3;
+    transform: translateX(5px);
+}
+
+.goal-item input[type="checkbox"] {
+    margin-right: 12px;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.goal-item span {
+    font-size: 16px;
+    color: #333;
+}
+
+.goal-item input[type="checkbox"]:checked + span {
+    text-decoration: line-through;
+    color: #999;
+}
+
+/* Responsive adjustments */
+@media (max-width: 500px) {
+    .envelopes-grid {
+        gap: 15px;
+    }
+    
+    .mini-envelope {
+        height: 80px;
+    }
+    
+    .mini-envelope p {
+        font-size: 30px;
+    }
+    
+    .coupon {
+        padding: 12px;
+    }
+    
+    .coupon-icon {
+        font-size: 30px;
+    }
+    
+    .coupon-text h3 {
+        font-size: 16px;
+    }
+    
+    #game-area {
+        height: 250px;
+    }
+}
